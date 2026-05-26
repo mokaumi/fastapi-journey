@@ -6,6 +6,7 @@ from database import init_db, get_session
 from models import Task, TaskCreate, TaskRead, TaskUpdate, User, UserCreate, UserRead
 from auth import hash_password, verify_password, create_access_token, get_current_user
 from fastapi.security import OAuth2PasswordRequestForm # ◄— Add this import
+from fastapi.responses import RedirectResponse  # ◄— Add this import at the very top!
 
 
 @asynccontextmanager
@@ -20,6 +21,21 @@ app = FastAPI(title="My Mentor App", lifespan=lifespan)
 # ==========================================
 #               AUTH ENDPOINTS
 # ==========================================
+
+
+
+# ... keep your lifespan and app initialization the same ...
+
+# --- WELCOME REDIRECT ---
+@app.get("/", include_in_schema=False)
+def redirect_to_docs():
+    # Automatically redirects any root visitors straight to the /docs page
+    return RedirectResponse(url="/docs")
+
+# ... keep all your auth and task routes exactly the same ...
+
+
+
 
 @app.post("/signup", response_model=UserRead, status_code=201, tags=["Authentication"])
 def signup(user_data: UserCreate, session: Session = Depends(get_session)):
